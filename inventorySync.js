@@ -1,6 +1,7 @@
 const amazonApi = require('./apis/amazon');
 const shopifyApi = require('./apis/shopify');
 const ebayApi = require('./apis/ebay');
+const retry = require('./utils/retry');
 
 /**
  * Updates stock across all marketplaces.
@@ -8,10 +9,13 @@ const ebayApi = require('./apis/ebay');
  * @param {string} productId - The ID of the product to update.
  * @param {number} newStock - The new stock quantity.
  */
-async function onStockChange(productId, newStock) {
+async function onStockChange(productId, newStock, providers) {
   console.log(`[Sync] Starting stock update for ${productId} to ${newStock}`);
   
   try {
+    const updateFunctions = providers.map((provider) => retry(() => provider.updateStock(productId, newStock)));
+    const updateResults = await Promise.allsettled(updateFunctions);
+
     // 1. Update Amazon
     console.log('[Sync] Updating Amazon...');
     await amazonApi.updateStock(productId, newStock);

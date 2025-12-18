@@ -1,4 +1,6 @@
-module.exports = {
+const Marketplace = require('../types/marketplace'); 
+
+class Ebay extends Marketplace {
     async updateStock(productId, stock) {
         // Simulate an API failure (500 Error)
         // In the dirty implementation, this crashes the whole sync if not handled properly
@@ -9,4 +11,6 @@ module.exports = {
             }, 1000);
         });
     }
-};
+}
+
+module.exports = Ebay;

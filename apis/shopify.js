@@ -1,4 +1,7 @@
-module.exports = {
+const Marketplace = require('../types/marketplace'); 
+
+
+class Shopify extends Marketplace {
     async updateStock(productId, stock) {
         // Simulate a fast API response
         return new Promise(resolve => {
@@ -9,3 +12,5 @@ module.exports = {
         });
     }
 };
+
+module.exports = Shopify;
