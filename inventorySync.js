@@ -1,19 +1,6 @@
-const { withTimeout, TimeoutError } = require utils/withTimeout.js
-const { AmazonAdapter } = require ("./marketplacea/AmazonAdapter");
-
-const MARKETPLACE_TIMEOUT_MS = 2000;
-
-asyct function updateOneMarketplace(adapter, productId, newstock) {
-  
-}
-
-
-
-
 const amazonApi = require('./apis/amazon');
 const shopifyApi = require('./apis/shopify');
 const ebayApi = require('./apis/ebay');
-const retry = require('./utils/retry');
 
 /**
  * Updates stock across all marketplaces.
@@ -21,33 +8,10 @@ const retry = require('./utils/retry');
  * @param {string} productId - The ID of the product to update.
  * @param {number} newStock - The new stock quantity.
  */
-async function onStockChange(productId, newStock, providers) {
+async function onStockChange(productId, newStock) {
   console.log(`[Sync] Starting stock update for ${productId} to ${newStock}`);
-  
-  
-  
 
-try {
-  for (let attemptNo = 1, attemtNo <= MAX_ATTEMPTS; attemptNo++) {
-    try {
-      await attempt(attemptNo) {
-        return {
-          marketplace: adaptor.name,
-          status: "completed",
-          attempts: attemptNo()        }
-      }
-    }
-  }
-}
-
-
-  
-  
-  
   try {
-    const updateFunctions = providers.map((provider) => retry(() => provider.updateStock(productId, newStock)));
-    const updateResults = await Promise.allsettled(updateFunctions);
-
     // 1. Update Amazon
     console.log('[Sync] Updating Amazon...');
     await amazonApi.updateStock(productId, newStock);
