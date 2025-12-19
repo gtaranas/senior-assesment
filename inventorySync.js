@@ -1,3 +1,15 @@
+const { withTimeout, TimeoutError } = require utils/withTimeout.js
+const { AmazonAdapter } = require ("./marketplacea/AmazonAdapter");
+
+const MARKETPLACE_TIMEOUT_MS = 2000;
+
+asyct function updateOneMarketplace(adapter, productId, newstock) {
+  
+}
+
+
+
+
 const amazonApi = require('./apis/amazon');
 const shopifyApi = require('./apis/shopify');
 const ebayApi = require('./apis/ebay');
@@ -10,6 +22,26 @@ const ebayApi = require('./apis/ebay');
  */
 async function onStockChange(productId, newStock) {
   console.log(`[Sync] Starting stock update for ${productId} to ${newStock}`);
+  
+  
+  
+
+try {
+  for (let attemptNo = 1, attemtNo <= MAX_ATTEMPTS; attemptNo++) {
+    try {
+      await attempt(attemptNo) {
+        return {
+          marketplace: adaptor.name,
+          status: "completed",
+          attempts: attemptNo()        }
+      }
+    }
+  }
+}
+
+
+  
+  
   
   try {
     // 1. Update Amazon
